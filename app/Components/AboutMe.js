@@ -38,7 +38,7 @@ const AboutMe = () => {
           <motion.div variants={itemVariants} className="relative">
             <div className="relative h-[450px] w-full rounded-lg overflow-hidden shadow-xl">
               <Image
-                src="/img/me.png"
+                src="/img/ivan.jpg"
                 alt="Odeke Ivan"
                 layout="fill"
                 objectFit="cover"

@@ -3,10 +3,6 @@ import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { FaHome, FaBriefcase, FaBlog, FaStar, FaGraduationCap } from 'react-icons/fa';
 import type { IconType } from 'react-icons';
-import { auth } from '../lib/firebase';
-import { User, onAuthStateChanged } from 'firebase/auth';
-import { getDoc, doc } from 'firebase/firestore';
-import { db } from '../lib/firebase';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
@@ -16,60 +12,22 @@ interface NavItem {
   icon: IconType;
 }
 
-interface UserData {
-  role?: string;
-}
+
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState<boolean>(false);
-  const [user, setUser] = useState<User | null>(null);
+ 
   const [userRole, setUserRole] = useState<string | null>(null);
   const router = useRouter();
 
   const navItems: NavItem[] = [
     { href: '/', label: 'Home', icon: FaHome },
     { href: '/portfolio', label: 'Portfolio', icon: FaBriefcase },
-    { href: '/academy/landing', label: 'Academy', icon:FaGraduationCap},
     { href: '/blogs', label: 'Blog', icon: FaBlog },
     { href: '/reviews', label: 'Reviews', icon: FaStar },
   ];
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
-      if (currentUser) {
-        setUser(currentUser);
-        // Fetch user role from Firestore
-        try {
-          const userDoc = await getDoc(doc(db, "users", currentUser.uid));
-          if (userDoc.exists()) {
-            const userData = userDoc.data() as UserData;
-            setUserRole(userData.role || 'user');
-          } else {
-            setUserRole('user');
-          }
-        } catch (error) {
-          console.error("Error fetching user role:", error);
-          setUserRole('user');
-        }
-      } else {
-        setUser(null);
-        setUserRole(null);
-      }
-    });
-
-    return () => unsubscribe();
-  }, []);
-
-  const handleSignOut = async () => {
-    try {
-      await auth.signOut();
-      setIsUserMenuOpen(false);
-      router.push('/');
-    } catch (error) {
-      console.error("Error signing out:", error);
-    }
-  };
 
   return (
     <nav className="bg-blue-600 text-white">
@@ -87,7 +45,7 @@ export default function Navbar() {
         </Link>
         
         <div className="flex items-center md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
-          {user ? (
+          
             <div className="relative">
               <button
                 onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
@@ -101,33 +59,29 @@ export default function Navbar() {
                   width={32}
                   height={32}
                   className="w-8 h-8 rounded-full" 
-                  src={user.photoURL || '/img/default-avatar.png'} 
+                  src={'/img/default-avatar.png'} 
                   alt="user photo"
                   priority
                 />
               </button>
               {isUserMenuOpen && (
                 <div className="absolute right-0 z-50 mt-2 w-48 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow">
-                  <div className="px-4 py-3">
-                    <span className="block text-sm text-gray-900">{user.displayName || 'User'}</span>
-                    <span className="block text-sm text-gray-500 truncate">{user.email}</span>
-                  </div>
+                  
                   <ul className="py-2" aria-labelledby="user-menu-button">
                     <li>
                       <Link href="/profile" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                         Profile
                       </Link>
                     </li>
-                    {userRole === 'admin' && (
+                    
                       <li>
                         <Link href="/dashboard" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                           Dashboard
                         </Link>
                       </li>
-                    )}
+                   
                     <li>
                       <button 
-                        onClick={handleSignOut} 
                         className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                       >
                         Sign out
@@ -137,14 +91,14 @@ export default function Navbar() {
                 </div>
               )}
             </div>
-          ) : (
+        
             <Link 
               href="/login"
               className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 md:px-5 md:py-2.5"
             >
               Login
             </Link>
-          )}
+         
           
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}

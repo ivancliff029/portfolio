@@ -1,6 +1,4 @@
 import React, { useState } from 'react';
-import { db } from '../lib/firebase';
-import { collection, addDoc } from 'firebase/firestore';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const NewsletterSignup = () => {
@@ -9,29 +7,7 @@ const NewsletterSignup = () => {
   const [isError, setIsError] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    setMessage('');
-    setIsError(false);
-    setIsLoading(true);
-
-    try {
-      await addDoc(collection(db, 'newsletter'), {
-        email,
-        timestamp: new Date()
-      });
-
-      setMessage('Thank you for subscribing to my newsletter!');
-      setEmail('');
-    } catch (error) {
-      console.error('Error adding email to newsletter:', error);
-      setMessage('An error occurred. Please try again later.');
-      setIsError(true);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
+  
   return (
     <section className="bg-gradient-to-b from-white to-gray-50 dark:from-gray-900 dark:to-gray-800 py-16">
       <motion.div 
@@ -59,7 +35,7 @@ const NewsletterSignup = () => {
           </motion.p>
           
           <motion.form 
-            onSubmit={handleSubmit}
+          
             className="shadow-md rounded-lg bg-white dark:bg-gray-800 p-6 border border-gray-100 dark:border-gray-700"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -79,7 +55,7 @@ const NewsletterSignup = () => {
                   type="email"
                   id="email"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                 
                   required
                 />
               </div>
