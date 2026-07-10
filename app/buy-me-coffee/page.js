@@ -2,8 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { db } from '../lib/firebase'; 
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
 const BuyMeCoffee = () => {
   const [amount, setAmount] = useState(1000);
@@ -127,15 +125,12 @@ const BuyMeCoffee = () => {
         status: status,
         paymentMethod: payment_type,
         donor: userData,
-        timestamp: serverTimestamp(), // Firestore server timestamp
+        timestamp: new Date().toISOString(),
         metadata: response // Optionally store the complete response
       };
       
-      // Add the document to Firestore
-      const donationsRef = collection(db, 'donations');
-      const docRef = await addDoc(donationsRef, donationData);
-      
-      console.log('Donation saved to Firestore with ID:', docRef.id);
+      // Log donation data (Firestore removed)
+      console.log('Donation data:', donationData);
       
       // Show success message
       setSuccess(true);

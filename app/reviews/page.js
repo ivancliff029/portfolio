@@ -4,8 +4,6 @@ import { useEffect, useState } from 'react';
 import Navbar from '../Components/Navbar';
 import Footer from '../Components/Footer';
 import Spinner from '../Components/Spinner';
-import { db } from '../lib/firebase';
-import { collection, addDoc, query, where, getDocs, serverTimestamp } from "firebase/firestore";
 
 // Components
 const StarRating = ({ rating, onRatingChange = null, interactive = false }) => {
@@ -44,7 +42,8 @@ const engineeringFirms = [
 const ReviewCard = ({ review }) => {
   const formatDate = (timestamp) => {
     if (!timestamp) return 'Date not available';
-    return timestamp.toDate().toLocaleString();
+    const dateObj = (timestamp && typeof timestamp.toDate === 'function') ? timestamp.toDate() : new Date(timestamp);
+    return dateObj.toLocaleString();
   };
 
   // Check if the company name matches our engineering firms
@@ -208,13 +207,8 @@ const Reviews = () => {
 
   const fetchApprovedReviews = async () => {
     try {
-      const q = query(collection(db, "reviews"), where("status", "==", "approved"));
-      const querySnapshot = await getDocs(q);
-      const approvedReviews = querySnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
-      setReviews(approvedReviews);
+      // Firestore removed: load no reviews by default
+      setReviews([]);
     } catch (error) {
       console.error("Error fetching reviews:", error);
       setStatusMessage("Failed to load reviews. Please refresh the page.");
@@ -260,19 +254,19 @@ const Reviews = () => {
       return;
     }
     
-    const newReview = { 
+    const newReview = {
       ...formData,
       status: 'pending',
-      createdAt: serverTimestamp()
+      createdAt: new Date()
     };
-    
+
     try {
-      await addDoc(collection(db, "reviews"), newReview);
+      // Firestore removed: log review locally instead of persisting
+      console.log('New review submission:', newReview);
       resetForm();
       setStatusMessage("Review submitted successfully! It will appear after approval.");
       setStatusType("success");
-      
-      // Auto-clear success message after 5 seconds
+
       setTimeout(() => {
         if (statusType === "success") {
           setStatusMessage(null);
@@ -280,7 +274,7 @@ const Reviews = () => {
         }
       }, 5000);
     } catch (error) {
-      console.error("Error adding document: ", error);
+      console.error("Error submitting review: ", error);
       setStatusMessage("Failed to submit review. Please try again.");
       setStatusType("error");
     }

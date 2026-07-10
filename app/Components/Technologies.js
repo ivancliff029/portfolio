@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  SiFirebase,
   SiReact,
   SiPython,
   SiPostgresql,
@@ -62,7 +61,7 @@ const SkillMatrix = () => {
         { name: 'Git', level: 75, icon: SiGit, yearStarted: 2018 },
         { name: 'Docker', level: 45, icon: SiDocker, yearStarted: 2021 },
         { name: 'AWS', level: 40, icon: SiAmazonaws, yearStarted: 2021 },
-        { name: 'Firebase', level: 70, icon: SiFirebase, yearStarted: 2019 },
+        
       ]
     },
     {
