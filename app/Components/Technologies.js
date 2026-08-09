@@ -46,7 +46,7 @@ const SkillMatrix = () => {
       color: 'bg-gradient-to-r from-emerald-500 to-green-600',
       skills: [
         { name: 'Node.js', level: 60, icon: SiNodedotjs, yearStarted: 2022 },
-        { name: 'Django-Python', level: 50, icon: SiPython, yearStarted: 2018 },
+        { name: 'Django-Python', level: 70, icon: SiPython, yearStarted: 2018 },
         { name: 'PostgreSQL', level: 40, icon: SiPostgresql, yearStarted: 2020 },
         { name: 'MySQL', level: 60, icon: SiMysql, yearStarted: 2018 },
         { name: 'MongoDB', level: 55, icon: SiMongodb, yearStarted: 2019 },

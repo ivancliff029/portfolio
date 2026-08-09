@@ -1,10 +1,9 @@
 "use client";
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
-import { FaHome, FaBriefcase, FaBlog, FaStar, FaGraduationCap } from 'react-icons/fa';
+import { useState } from 'react';
+import { FaHome, FaBriefcase, FaBlog, FaStar } from 'react-icons/fa';
 import type { IconType } from 'react-icons';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 
 interface NavItem {
   href: string;
@@ -16,10 +15,6 @@ interface NavItem {
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
-  const [isUserMenuOpen, setIsUserMenuOpen] = useState<boolean>(false);
- 
-  const [userRole, setUserRole] = useState<string | null>(null);
-  const router = useRouter();
 
   const navItems: NavItem[] = [
     { href: '/', label: 'Home', icon: FaHome },
@@ -45,61 +40,6 @@ export default function Navbar() {
         </Link>
         
         <div className="flex items-center md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
-          
-            <div className="relative">
-              <button
-                onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                type="button"
-                className="flex text-sm rounded-full focus:ring-4 focus:ring-blue-300"
-                id="user-menu-button"
-                aria-expanded={isUserMenuOpen}
-              >
-                <span className="sr-only">Open user menu</span>
-                <Image 
-                  width={32}
-                  height={32}
-                  className="w-8 h-8 rounded-full" 
-                  src={'/img/default-avatar.png'} 
-                  alt="user photo"
-                  priority
-                />
-              </button>
-              {isUserMenuOpen && (
-                <div className="absolute right-0 z-50 mt-2 w-48 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow">
-                  
-                  <ul className="py-2" aria-labelledby="user-menu-button">
-                    <li>
-                      <Link href="/profile" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                        Profile
-                      </Link>
-                    </li>
-                    
-                      <li>
-                        <Link href="/dashboard" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                          Dashboard
-                        </Link>
-                      </li>
-                   
-                    <li>
-                      <button 
-                        className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                      >
-                        Sign out
-                      </button>
-                    </li>
-                  </ul>
-                </div>
-              )}
-            </div>
-        
-            <Link 
-              href="/login"
-              className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 md:px-5 md:py-2.5"
-            >
-              Login
-            </Link>
-         
-          
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             type="button"

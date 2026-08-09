@@ -92,9 +92,9 @@ const NewsletterSignup = () => {
             </AnimatePresence>
             
             <div className="mt-4 text-sm text-center text-gray-500 dark:text-gray-400">
-              Your privacy matters to us.{' '}
+              Your privacy matters to me.{' '}
               <a href="#" className="font-medium text-blue-600 dark:text-blue-400 hover:underline">
-                Read our Privacy Policy
+                Read my Privacy Policy
               </a>
             </div>
           </motion.form>
