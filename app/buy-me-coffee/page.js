@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 
 const BuyMeCoffee = () => {
@@ -160,50 +161,51 @@ const BuyMeCoffee = () => {
 
   if (success) {
     return (
-      <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 w-11/12 max-w-md text-center">
-          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/35 p-4 backdrop-blur-sm">
+        <motion.div className="w-full max-w-md rounded-[2rem] border border-stone-900/10 bg-white p-7 text-center shadow-[0_24px_60px_rgba(15,23,42,0.12)]" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}>
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
             <svg className="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
             </svg>
           </div>
-          <h2 className="text-2xl font-bold mb-2 text-gray-800 dark:text-gray-100">Thank You!</h2>
-          <p className="text-gray-600 dark:text-gray-300 mb-6">
+          <h2 className="mb-2 text-2xl font-semibold text-slate-950">Thank you</h2>
+          <p className="mb-6 text-slate-600">
             Your donation of {amount.toLocaleString()} UGX has been received. Your support means a lot!
           </p>
           <button
             onClick={handleCancel}
-            className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 font-medium transition-colors"
+            className="button-primary"
           >
             Close
           </button>
-        </div>
+        </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 w-11/12 max-w-md">
-        <div className="text-center mb-6">
-          <h2 className="text-2xl font-bold mb-2 text-gray-800 dark:text-gray-100">Buy Me a Coffee ☕</h2>
-          <p className="text-gray-600 dark:text-gray-300">Your support keeps me caffeinated and coding!</p>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/35 p-4 backdrop-blur-sm">
+      <motion.div className="w-full max-w-lg rounded-[2rem] border border-stone-900/10 bg-white p-6 shadow-[0_24px_60px_rgba(15,23,42,0.12)] sm:p-8" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}>
+        <div className="mb-6 text-center">
+          <p className="section-label">Support</p>
+          <h2 className="mt-4 text-3xl font-semibold text-slate-950">Buy me a coffee</h2>
+          <p className="mt-3 text-slate-600">A simple way to support ongoing work, experiments, and open technical writing.</p>
         </div>
         
         <div className="mb-6">
-          <label htmlFor="amount" className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
+          <label htmlFor="amount" className="mb-3 block text-sm font-medium text-slate-700">
             Donation Amount (UGX)
           </label>
           
-          <div className="flex flex-wrap gap-2 mb-3">
+          <div className="mb-3 flex flex-wrap gap-2">
             {presetAmounts.map((presetAmount) => (
               <button
                 key={presetAmount}
                 onClick={() => handleSelectAmount(presetAmount)}
-                className={`px-3 py-2 rounded-md text-sm ${
+                className={`rounded-full px-4 py-2 text-sm transition ${
                   amount === presetAmount 
-                    ? 'bg-blue-600 text-white' 
-                    : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'
+                    ? 'bg-slate-950 text-white' 
+                    : 'border border-stone-900/10 bg-white text-slate-600 hover:bg-stone-50'
                 }`}
               >
                 {presetAmount.toLocaleString()} UGX
@@ -217,32 +219,32 @@ const BuyMeCoffee = () => {
               type="number"
               value={amount}
               onChange={handleAmountChange}
-              className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-md mb-1 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+              className="mb-1 w-full rounded-2xl border border-stone-900/10 bg-white p-4 text-slate-900 outline-none focus:ring-2 focus:ring-slate-200"
               min="1000"
               step="500"
             />
-            <span className="absolute right-3 top-3 text-gray-500 dark:text-gray-400">UGX</span>
+            <span className="absolute right-4 top-4 text-slate-400">UGX</span>
           </div>
           
           {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
           
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+          <p className="mt-2 text-xs text-slate-500">
             Minimum donation: 1,000 UGX
           </p>
         </div>
         
-        <div className="flex justify-end space-x-3">
+        <div className="flex justify-end gap-3">
           <button
             onClick={handleCancel}
             disabled={isProcessing}
-            className="px-4 py-2 bg-gray-300 dark:bg-gray-600 rounded-md hover:bg-gray-400 dark:hover:bg-gray-500 text-gray-800 dark:text-gray-100 font-medium transition-colors"
+            className="button-secondary"
           >
             Cancel
           </button>
           <button
             onClick={handlePayment}
             disabled={isProcessing}
-            className={`px-4 py-2 bg-blue-600 dark:bg-blue-700 text-white rounded-md hover:bg-blue-700 dark:hover:bg-blue-800 font-medium transition-colors flex items-center ${
+            className={`button-primary flex items-center ${
               isProcessing ? 'opacity-75 cursor-not-allowed' : ''
             }`}
           >
@@ -259,7 +261,7 @@ const BuyMeCoffee = () => {
             )}
           </button>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };

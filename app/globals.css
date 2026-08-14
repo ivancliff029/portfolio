@@ -4,25 +4,106 @@
 
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --background: #f5f3ee;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-strong: #ffffff;
+  --surface-muted: #ebe7de;
+  --foreground: #161514;
+  --muted: #6c675f;
+  --border: rgba(22, 21, 20, 0.12);
+  --border-strong: rgba(22, 21, 20, 0.2);
+  --accent: #1d4ed8;
+  --accent-foreground: #ffffff;
+  --shadow-soft: 0 18px 48px rgba(17, 24, 39, 0.08);
+  --shadow-card: 0 10px 24px rgba(17, 24, 39, 0.06);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  color: var(--foreground);
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.9), transparent 35%),
+    linear-gradient(180deg, #faf8f3 0%, #f1eee7 100%);
+  min-height: 100vh;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: rgba(29, 78, 216, 0.18);
+  color: var(--foreground);
+}
+
+@layer base {
+  * {
+    @apply border-transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer components {
+  .site-shell {
+    @apply min-h-screen;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.64) 0%, rgba(245, 243, 238, 0) 18%),
+      linear-gradient(180deg, #f5f3ee 0%, #efebe3 100%);
+  }
+
+  .section-wrap {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-[0.24em] text-slate-500;
+  }
+
+  .section-title {
+    @apply text-3xl font-semibold leading-tight text-slate-950 sm:text-4xl lg:text-5xl;
+  }
+
+  .section-copy {
+    @apply text-base leading-7 text-slate-600 sm:text-lg;
+  }
+
+  .card-surface {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(10px);
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition duration-200;
+    background: var(--foreground);
+    color: #fff;
+  }
+
+  .button-primary:hover {
+    background: #252321;
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition duration-200;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+  }
+
+  .button-secondary:hover {
+    background: rgba(255, 255, 255, 0.92);
+  }
 }

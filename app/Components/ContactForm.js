@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect } from 'react';
 import { FaLinkedin, FaGithub, FaEnvelope, FaPhone } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
@@ -83,45 +85,6 @@ const ContactForm = () => {
     }
   };
 
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.6 } 
-    },
-    exit: { 
-      opacity: 0,
-      y: -20,
-      transition: { duration: 0.3 } 
-    }
-  };
-
-  const backgroundVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.01,
-      },
-    },
-  };
-
-  const bubbleVariants = {
-    hidden: { scale: 0, opacity: 0 },
-    visible: (i) => ({
-      scale: Math.random() * 0.5 + 0.5,
-      opacity: Math.random() * 0.3 + 0.1,
-      transition: {
-        delay: i * 0.02,
-        duration: 1.5,
-        repeat: Infinity,
-        repeatType: 'reverse',
-      },
-    }),
-  };
-
   const contactInfo = [
     { icon: <FaEnvelope />, text: 'odekeivancliff@gmail.com', href: 'mailto:odekeivancliff@gmail.com' },
     { icon: <FaPhone />, text: '+256766586689', href: 'tel:+256766586689' },
@@ -140,8 +103,7 @@ const ContactForm = () => {
   ];
 
   return (
-    <section className="relative min-h-screen bg-gradient-to-br from-indigo-50 to-blue-50 flex items-center justify-center py-16 px-4 overflow-hidden">
-      {/* Custom Toast Notification */}
+    <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <AnimatePresence>
         {toast && (
           <Toast 
@@ -151,110 +113,103 @@ const ContactForm = () => {
           />
         )}
       </AnimatePresence>
-      
-      {/* Animated background */}
       <motion.div 
-        className="absolute inset-0 z-0"
-        variants={backgroundVariants}
-        initial="hidden"
-        animate="visible"
+        className="section-wrap"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.55, ease: 'easeOut' }}
       >
-        {[...Array(80)].map((_, i) => (
-          <motion.div
-            key={i}
-            custom={i}
-            className="absolute rounded-full bg-indigo-300"
-            style={{
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-              width: `${Math.random() * 12 + 5}px`,
-              height: `${Math.random() * 12 + 5}px`,
-            }}
-            variants={bubbleVariants}
-          />
-        ))}
-      </motion.div>
-      
-      <motion.div 
-        className="w-full max-w-4xl z-10"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <div className="bg-white shadow-xl rounded-2xl overflow-hidden backdrop-blur-sm bg-opacity-95">
-          <div className="grid grid-cols-1 md:grid-cols-5">
-            {/* Contact details sidebar */}
-            <div className="md:col-span-2 bg-gradient-to-br from-indigo-600 to-blue-700 text-white p-8 flex flex-col justify-between">
-              <div>
-                <h2 className="text-3xl font-bold mb-8">Get in Touch</h2>
-                <div className="space-y-6">
-                  {contactInfo.map((item, index) => (
-                    <a 
-                      key={index}
-                      href={item.href}
-                      className="flex items-center space-x-3 hover:text-indigo-200 transition duration-300"
-                    >
-                      <div className="text-xl">{item.icon}</div>
-                      <span>{item.text}</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-              
-              <div>
-                <h3 className="text-xl font-semibold mb-4">Connect With Me</h3>
-                <div className="flex space-x-5">
-                  {socialLinks.map((link, index) => (
-                    <a 
-                      key={index}
-                      href={link.url}
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="text-white hover:text-indigo-200 transition-all duration-300 transform hover:scale-110"
-                      aria-label={link.label}
-                    >
-                      {link.icon}
-                    </a>
-                  ))}
-                </div>
+        <div className="mb-10 max-w-2xl">
+          <p className="section-label">Contact</p>
+          <h2 className="mt-4 section-title">If you have a product, research, or implementation problem, send the brief.</h2>
+          <p className="mt-4 section-copy">I work best when the problem is clearly stated, the constraints are visible, and the next step is practical.</p>
+        </div>
+        <div className="grid gap-6 lg:grid-cols-[0.78fr_1.22fr]">
+          <div className="card-surface rounded-[2rem] p-6 sm:p-8">
+            <div>
+              <h3 className="text-xl font-semibold text-slate-950">Direct contact</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
+                Share the project scope, timeline, and where you need support. I reply best to concise details and clear objectives.
+              </p>
+              <div className="mt-8 space-y-4">
+                {contactInfo.map((item, index) => (
+                  <motion.a 
+                    key={index}
+                    href={item.href}
+                    className="flex items-center gap-3 rounded-2xl border border-stone-900/10 bg-white px-4 py-4 text-slate-700 transition duration-300"
+                    whileHover={{ y: -2 }}
+                  >
+                    <div className="text-base text-slate-950">{item.icon}</div>
+                    <span className="break-all text-sm sm:text-base">{item.text}</span>
+                  </motion.a>
+                ))}
               </div>
             </div>
-            
-            {/* Contact form */}
-            <div className="md:col-span-3 p-8">
-              <h2 className="text-2xl font-bold mb-6 text-gray-800">Send a Message</h2>
+
+            <div className="mt-10 border-t border-stone-900/10 pt-6">
+              <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">Elsewhere</h3>
+              <div className="mt-4 flex flex-wrap gap-3">
+                {socialLinks.map((link, index) => (
+                  <motion.a 
+                    key={index}
+                    href={link.url}
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-stone-900/10 bg-white text-slate-700 transition-all duration-300"
+                    aria-label={link.label}
+                    whileHover={{ y: -3 }}
+                  >
+                    {link.icon}
+                  </motion.a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="card-surface rounded-[2rem] p-6 sm:p-8 md:p-10">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5 }}
+            >
+              <h3 className="text-2xl font-semibold text-slate-950 sm:text-3xl">Send a message</h3>
+              <p className="mb-6 mt-3 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
+                Include your context, current blockers, and what a successful outcome looks like.
+              </p>
               <form onSubmit={handleSubmit} className="space-y-4">
                 {formFields.map((field) => (
-                  <div key={field.name} className="relative">
-                    <input
+                  <motion.div key={field.name} className="relative" whileHover={{ y: -2 }}>
+                    <motion.input
                       type={field.type}
                       name={field.name}
                       value={formData[field.name]}
                       onChange={handleChange}
-                      className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition duration-200"
+                      className="w-full rounded-2xl border border-stone-900/10 bg-white px-4 py-3 text-slate-900 shadow-sm transition duration-200 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-slate-200"
                       placeholder={field.placeholder}
                       required={field.required}
                     />
-                  </div>
+                  </motion.div>
                 ))}
-                <div className="relative">
-                  <textarea
+                <motion.div className="relative" whileHover={{ y: -2 }}>
+                  <motion.textarea
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition duration-200"
+                    className="w-full rounded-2xl border border-stone-900/10 bg-white px-4 py-3 text-slate-900 shadow-sm transition duration-200 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-slate-200"
                     placeholder="Your Message"
-                    rows={5}
+                    rows={6}
                     required
-                  ></textarea>
-                </div>
+                  />
+                </motion.div>
                 <div className="pt-2">
                   <motion.button
-                    whileHover={{ scale: 1.02 }}
+                    whileHover={{ y: -3, scale: 1.01 }}
                     whileTap={{ scale: 0.98 }}
                     type="submit"
                     disabled={loading}
-                    className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-4 rounded-lg transition duration-300 flex items-center justify-center disabled:opacity-70"
+                    className="flex w-full items-center justify-center rounded-2xl bg-slate-950 px-4 py-3 font-medium text-white transition duration-300 hover:bg-slate-800 disabled:opacity-70"
                   >
                     {loading ? (
                       <>
@@ -268,7 +223,7 @@ const ContactForm = () => {
                   </motion.button>
                 </div>
               </form>
-            </div>
+            </motion.div>
           </div>
         </div>
       </motion.div>

@@ -1,124 +1,95 @@
 "use client"
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import { Coffee, Github, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Github, ExternalLink } from 'lucide-react';
 import Navbar from '../Components/Navbar';
 import Footer from '../Components/Footer';
 import HalfScreen from '../Components/HalfScreen';
-//import BuyMeCoffeeSection from '../Components/BuyMeCoffee'
 
-// Custom arrow component
-const CustomArrow = ({ direction, onClick }) => {
+const ProjectCard = ({ project, index }) => {
   return (
-    <button
-      onClick={onClick}
-      className={`absolute top-1/2 -translate-y-1/2 z-10 bg-white/80 backdrop-blur-sm text-gray-800 rounded-full w-12 h-12 flex items-center justify-center focus:outline-none hover:bg-blue-600 hover:text-white transition-all shadow-lg ${
-        direction === 'next' ? 'right-4' : 'left-4'
-      }`}
-      aria-label={direction === 'next' ? 'Next slide' : 'Previous slide'}
+    <motion.article
+      className="card-surface flex h-full flex-col overflow-hidden rounded-[1.75rem]"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.45, delay: index * 0.04 }}
+      whileHover={{ y: -6 }}
     >
-      {direction === 'next' ? 
-        <ChevronRight className="w-6 h-6" /> : 
-        <ChevronLeft className="w-6 h-6" />
-      }
-    </button>
-  );
-};
-
-// Project card component
-const ProjectCard = ({ project }) => {
-  return (
-    <div className="bg-white rounded-xl shadow-xl overflow-hidden transition-transform duration-300 hover:scale-[1.02] h-full mx-3 flex flex-col">
-      <div className="relative w-full h-56 overflow-hidden">
+      <div className="relative h-56 w-full overflow-hidden border-b border-stone-900/10 bg-stone-100">
         <Image
           src={project.imageUrl}
           fill
-          style={{ objectFit: 'cover' }}
-          className="transition-transform duration-500 hover:scale-110"
+          sizes="(max-width: 1024px) 100vw, 33vw"
+          className="object-cover transition-transform duration-700 hover:scale-[1.03]"
           alt={project.title}
         />
-        <div className="absolute top-2 right-2 bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded-full">
-          {project.category}
-        </div>
       </div>
-      
-      <div className="p-6 flex flex-col flex-grow">
-        <h3 className="font-bold text-xl mb-2 text-gray-800">{project.title}</h3>
-        <p className="text-gray-600 mb-4 flex-grow">{project.description}</p>
-        
-        <div className="flex flex-wrap gap-2 mb-4">
-          {project.tags.map((tag, index) => (
-            <span key={index} className="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full">
+
+      <div className="flex flex-1 flex-col p-6">
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <h3 className="text-xl font-semibold text-slate-950">{project.title}</h3>
+          <span className="rounded-full border border-stone-900/10 bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+            {project.category}
+          </span>
+        </div>
+
+        <p className="mb-5 flex-grow text-sm leading-7 text-slate-600 sm:text-base">{project.description}</p>
+
+        <div className="mb-5 flex flex-wrap gap-2">
+          {project.tags.map((tag) => (
+            <span key={tag} className="rounded-full bg-stone-100 px-3 py-1 text-xs text-slate-600">
               {tag}
             </span>
           ))}
         </div>
-        
-        <div className="flex mt-auto space-x-4">
+
+        <div className="mt-auto flex gap-3">
           {project.githubLink && (
-            <a 
-              href={project.githubLink} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="text-blue-600 hover:text-blue-800 flex items-center"
+            <a
+              href={project.githubLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-stone-900/10 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-stone-50"
               aria-label="View GitHub repository"
             >
-              <Github className="h-5 w-5 mr-1" />
-              <span>Code</span>
+              <Github className="h-4 w-4" />
+              Code
             </a>
           )}
           {project.deploymentLink && (
-            <a 
-              href={project.deploymentLink} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="text-blue-600 hover:text-blue-800 flex items-center"
+            <a
+              href={project.deploymentLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800"
               aria-label="View live project"
             >
-              <ExternalLink className="h-5 w-5 mr-1" />
-              <span>Live</span>
+              <ExternalLink className="h-4 w-4" />
+              Live
             </a>
           )}
         </div>
       </div>
-    </div>
+    </motion.article>
   );
 };
 
-// Category filter button
 const CategoryFilterButton = ({ category, isActive, onClick }) => (
   <button
     onClick={onClick}
-    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-      isActive 
-        ? 'bg-blue-600 text-white' 
-        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+    className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+      isActive ? 'bg-slate-950 text-white' : 'bg-white text-slate-600 border border-stone-900/10 hover:bg-stone-50'
     }`}
   >
     {category}
   </button>
 );
 
-
-
-// Main portfolio page component
 const Portfolio = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [isLoading, setIsLoading] = useState(true);
 
-  // Simulate loading effect
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 1000);
-    
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Project data
   const projects = [
     {
       id: "lei-engineering",
@@ -205,86 +176,35 @@ const Portfolio = () => {
     }, 
   ];
 
-  // Available categories
-  const categories = ['All', ...Array.from(new Set(projects.map(project => project.category)))];
-  
-  // Filter projects based on selected category
-  const filteredProjects = selectedCategory === 'All' 
-    ? projects 
-    : projects.filter(project => project.category === selectedCategory);
+  const categories = ['All', ...Array.from(new Set(projects.map((project) => project.category)))];
 
-  // Slider settings
-  const sliderSettings = {
-    dots: true,
-    infinite: filteredProjects.length > 3,
-    speed: 500,
-    slidesToShow: 3,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 5000,
-    pauseOnHover: true,
-    nextArrow: <CustomArrow direction="next" />,
-    prevArrow: <CustomArrow direction="prev" />,
-    responsive: [
-      {
-        breakpoint: 1280,
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 1,
-        }
-      },
-      {
-        breakpoint: 1024,
-        settings: {
-          slidesToShow: 2,
-          slidesToScroll: 1,
-        }
-      },
-      {
-        breakpoint: 640,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1,
-          dots: true,
-        }
-      }
-    ]
-  };
-
-  if (isLoading) {
-    return (
-      <div className="flex flex-col min-h-screen">
-        <Navbar />
-        <div className="flex-grow flex items-center justify-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-600"></div>
-        </div>
-        <Footer />
-      </div>
-    );
-  }
+  const filteredProjects = selectedCategory === 'All'
+    ? projects
+    : projects.filter((project) => project.category === selectedCategory);
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
+    <div className="site-shell min-h-screen">
       <Navbar />
-      
-      {/* Hero Section */}
+
       <HalfScreen 
         backgroundImage="/img/sysadmin.jpg" 
-        heading="My Portfolio" 
+        heading="Selected work"
+        subheading="A practical selection of web, AI, and systems work across business, research, and product contexts."
       />
-      
-      {/* Projects Section */}
-      <section className="py-16 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-800 mb-4">Featured Projects</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Browse through a selection of my recent work across different technologies and platforms.
+
+      <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div className="section-wrap">
+          <div className="mb-12 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+            <div>
+              <p className="section-label">Portfolio</p>
+              <h2 className="mt-4 section-title">Recent projects with a bias toward useful outcomes.</h2>
+            </div>
+            <p className="section-copy max-w-2xl">
+              The work ranges from business websites and ecommerce builds to applied AI and data-driven tools. Each project is selected for clarity of execution rather than volume.
             </p>
           </div>
-          
-          {/* Category Filter */}
-          <div className="flex flex-wrap justify-center gap-2 mb-12">
+
+          <div className="mb-10 flex flex-wrap gap-3">
             {categories.map((category) => (
               <CategoryFilterButton
                 key={category}
@@ -294,27 +214,21 @@ const Portfolio = () => {
               />
             ))}
           </div>
-          
-          {/* Projects Carousel */}
-          <div className="px-4 pb-8 relative">
-            {filteredProjects.length > 0 ? (
-              <Slider {...sliderSettings}>
-                {filteredProjects.map((project) => (
-                  <ProjectCard key={project.id} project={project} />
-                ))}
-              </Slider>
-            ) : (
-              <div className="text-center py-16">
-                <p className="text-gray-600">No projects found in this category.</p>
-              </div>
-            )}
-          </div>
+
+          {filteredProjects.length > 0 ? (
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {filteredProjects.map((project, index) => (
+                <ProjectCard key={project.id} project={project} index={index} />
+              ))}
+            </div>
+          ) : (
+            <div className="card-surface rounded-[2rem] p-10 text-center">
+              <p className="text-slate-600">No projects found in this category.</p>
+            </div>
+          )}
         </div>
       </section>
-      
-      {/* Buy Me a Coffee Section */}
-     
-      
+
       <Footer />
     </div>
   );

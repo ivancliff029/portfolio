@@ -14,26 +14,23 @@ const HalfScreen = ({ backgroundImage, heading, subheading, overlayOpacity = 0.4
   }, []);
 
   return (
-    <div className="relative h-[60vh] w-full overflow-hidden">
-      {/* Background Image with Parallax effect */}
+    <div className="relative flex min-h-[42vh] items-end overflow-hidden border-b border-stone-900/10 bg-stone-200 sm:min-h-[50vh]">
       <div 
-        className="absolute inset-0 bg-cover bg-center bg-fixed transition-transform duration-700 ease-out"
+        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out"
         style={{ 
           backgroundImage: `url(${backgroundImage})`,
-          transform: isVisible ? 'scale(1)' : 'scale(1.05)'
+          transform: isVisible ? 'scale(1)' : 'scale(1.03)'
         }}
       />
-      
-      {/* Gradient Overlay */}
       <div 
-        className="absolute inset-0 bg-gradient-to-b from-black/60 to-black/30"
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(13,18,28,0.28)_0%,rgba(13,18,28,0.52)_100%)]"
         style={{ opacity: overlayOpacity }}
       />
-      
-      {/* Content Container */}
-      <div className="relative h-full w-full flex flex-col justify-center items-center text-white px-4 text-center">
+      <div className="relative section-wrap flex h-full w-full flex-col justify-end px-4 py-14 text-white sm:px-6 sm:py-18 lg:px-8 lg:py-20">
+        <div className="max-w-3xl">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-white/72">Selected work</p>
         <h1 
-          className={`text-4xl md:text-5xl lg:text-6xl font-bold mb-4 transform transition-all duration-700 ease-out ${
+          className={`mb-4 text-4xl font-semibold leading-tight transition-all duration-700 ease-out md:text-5xl lg:text-6xl ${
             isVisible 
               ? 'translate-y-0 opacity-100' 
               : 'translate-y-8 opacity-0'
@@ -44,7 +41,7 @@ const HalfScreen = ({ backgroundImage, heading, subheading, overlayOpacity = 0.4
         
         {subheading && (
           <p 
-            className={`text-lg md:text-xl max-w-2xl text-gray-200 transform transition-all duration-700 delay-200 ease-out ${
+            className={`max-w-2xl text-base leading-7 text-white/80 transition-all duration-700 delay-200 ease-out md:text-lg ${
               isVisible 
                 ? 'translate-y-0 opacity-100' 
                 : 'translate-y-8 opacity-0'
@@ -53,23 +50,13 @@ const HalfScreen = ({ backgroundImage, heading, subheading, overlayOpacity = 0.4
             {subheading}
           </p>
         )}
-        
-        {/* Decorative Element */}
         <div 
-          className={`w-20 h-1 bg-blue-500 mt-6 rounded-full transform transition-all duration-700 delay-400 ease-out ${
+          className={`mt-6 h-px w-20 bg-white/45 transition-all duration-700 delay-400 ease-out ${
             isVisible 
               ? 'scale-x-100 opacity-100' 
               : 'scale-x-0 opacity-0'
           }`}
         />
-      </div>
-      
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
-        <div className={`w-8 h-12 rounded-full border-2 border-white/60 flex justify-center p-2 transition-opacity duration-1000 ${
-          isVisible ? 'opacity-100' : 'opacity-0'
-        }`}>
-          <div className="w-1 h-3 bg-white/80 rounded-full animate-bounce" />
         </div>
       </div>
     </div>

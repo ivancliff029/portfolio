@@ -1,6 +1,7 @@
 'use client'
-import React, { useState } from "react";
-import { FaGlobe, FaGear, FaChartLine, FaBullseye, FaPencil } from "react-icons/fa6";
+import React from "react";
+import { motion } from 'framer-motion';
+import { FaGlobe, FaGear, FaChartLine } from "react-icons/fa6";
 import Link from 'next/link';
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
@@ -68,85 +69,87 @@ const serviceTiers: ServiceTier[] = [
 ];
 
 const ServicesPage: React.FC = () => {
-  const [selectedTier, setSelectedTier] = useState<string | null>(null);
-
   return (
-    <div className="bg-gray-50 min-h-screen">
+    <div className="site-shell min-h-screen" id="top">
       <Navbar />
-      <div className="container mx-auto px-4 py-16">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-extrabold text-gray-900 mb-4">
-            Digital Services Tailored for Your Success
-          </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Comprehensive digital solutions designed to elevate your online presence and drive business growth.
+      <section className="px-4 pb-10 pt-24 sm:px-6 sm:pt-28 lg:px-8 lg:pt-32">
+        <div className="section-wrap grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+          <div>
+            <p className="section-label">Work with me</p>
+            <h1 className="mt-4 section-title">Focused service packages for teams that need clarity, execution, and follow-through.</h1>
+          </div>
+          <p className="section-copy max-w-2xl">
+            These offers are structured for small businesses, growing products, and teams that need direct technical help without unnecessary packaging.
           </p>
         </div>
+      </section>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {serviceTiers.map((tier) => (
-            <div 
+      <section className="px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        <div className="section-wrap grid gap-6 lg:grid-cols-3">
+          {serviceTiers.map((tier, index) => (
+            <motion.article
               key={tier.id}
-              className={`
-                bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300
-                ${tier.mostPopular ? 'border-2 border-blue-500 scale-105' : 'border border-gray-200'}
-                hover:shadow-2xl
-              `}
-              onMouseEnter={() => setSelectedTier(tier.id)}
-              onMouseLeave={() => setSelectedTier(null)}
+              className={`card-surface relative overflow-hidden rounded-[2rem] p-6 sm:p-8 ${
+                tier.mostPopular ? 'border-slate-950/20 bg-white' : ''
+              }`}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: index * 0.06 }}
+              whileHover={{ y: -6 }}
             >
-              <div className="p-6">
-                <div className="flex items-center mb-4">
+              {tier.mostPopular && (
+                <span className="mb-5 inline-flex rounded-full bg-slate-950 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white">
+                  Most requested
+                </span>
+              )}
+              <div className="flex items-center gap-4 mb-5">
+                <div className="rounded-2xl bg-stone-100 p-4">
                   {tier.icon}
-                  <h2 className="ml-4 text-2xl font-bold text-gray-900">
-                    {tier.name}
-                  </h2>
                 </div>
-                <p className="text-gray-600 mb-4">{tier.description}</p>
-                
-                <div className="mb-4">
-                  <p className="text-3xl font-extrabold text-gray-900">
-                    {new Intl.NumberFormat('en-UG', { 
+                <div>
+                  <h2 className="text-2xl font-semibold text-slate-950">{tier.name}</h2>
+                  <p className="mt-2 text-sm text-slate-600 sm:text-base">{tier.description}</p>
+                </div>
+              </div>
+
+              <div className="mb-6 border-t border-stone-900/10 pt-6">
+                <p className="text-3xl font-semibold text-slate-950">
+                  {new Intl.NumberFormat('en-UG', { 
+                    style: 'currency', 
+                    currency: 'UGX' 
+                  }).format(tier.price)}
+                </p>
+                {tier.recurring && (
+                  <p className="mt-2 text-sm text-slate-600">
+                    + {new Intl.NumberFormat('en-UG', { 
                       style: 'currency', 
                       currency: 'UGX' 
-                    }).format(tier.price)}
+                    }).format(tier.recurring)} monthly
                   </p>
-                  {tier.recurring && (
-                    <p className="text-gray-600">
-                      + {new Intl.NumberFormat('en-UG', { 
-                        style: 'currency', 
-                        currency: 'UGX' 
-                      }).format(tier.recurring)} monthly
-                    </p>
-                  )}
-                </div>
-
-                <ul className="space-y-3 mb-6">
-                  {tier.features.map((feature, index) => (
-                    <li 
-                      key={index} 
-                      className="flex items-center text-gray-700"
-                    >
-                      <svg 
-                        className="w-5 h-5 text-green-500 mr-2" 
-                        fill="currentColor" 
-                        viewBox="0 0 20 20"
-                      >
-                        <path 
-                          fillRule="evenodd" 
-                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" 
-                          clipRule="evenodd" 
-                        />
-                      </svg>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+                )}
               </div>
-            </div>
+
+              <ul className="mb-8 space-y-3">
+                {tier.features.map((feature, featureIndex) => (
+                  <li key={featureIndex} className="flex items-start gap-3 text-sm leading-7 text-slate-600 sm:text-base">
+                    <span className="mt-2 block h-1.5 w-1.5 rounded-full bg-slate-950" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                href={`/work-with-me/${tier.id}`}
+                className="button-secondary"
+              >
+                View package details
+              </Link>
+            </motion.article>
           ))}
         </div>
-      </div>
+      </section>
+
       <ContactForm />
       <Footer />
     </div>

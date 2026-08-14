@@ -1,5 +1,6 @@
 'use client'
 import React from "react";
+import Link from 'next/link';
 import { 
   FaGlobe, 
   FaGear, 
@@ -106,73 +107,91 @@ const serviceTiers: ServiceTier[] = [
   }
 ];
 
-export default function ServiceDetailPage({ 
-  searchParams 
-}: { 
-  searchParams: { service?: string } 
-}) {
-  const selectedService = serviceTiers.find(tier => tier.id === searchParams.service);
+export default function ServiceDetailPage({ params }: { params: { service: string } }) {
+  const selectedService = serviceTiers.find((tier) => tier.id === params.service);
 
   if (!selectedService) {
-    return <div>Service not found</div>;
+    return (
+      <div className="site-shell min-h-screen">
+        <Navbar />
+        <div className="section-wrap py-24 text-center">
+          <p className="text-2xl text-slate-600">Service not found</p>
+        </div>
+        <Footer />
+      </div>
+    );
   }
 
   return (
-    <div className="bg-gray-50 min-h-screen">
+    <div className="site-shell min-h-screen" id="top">
       <Navbar />
-      <div className="container mx-auto px-4 py-16">
-        <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-8">
-          <div className="flex items-center mb-6">
-            {selectedService.icon}
-            <h1 className="text-3xl font-bold ml-4 text-gray-900">
-              {selectedService.name}
-            </h1>
-          </div>
+      <main className="px-4 pb-12 pt-24 sm:px-6 sm:pt-28 lg:px-8 lg:pt-32">
+        <div className="section-wrap">
+          <Link href="/work-with-me" className="section-label">Back to services</Link>
+          <div className="mt-6 grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+            <section className="card-surface rounded-[2rem] p-6 sm:p-8">
+              <div className="flex items-center gap-4">
+                <div className="rounded-2xl bg-stone-100 p-4">{selectedService.icon}</div>
+                <div>
+                  <p className="section-label">Service detail</p>
+                  <h1 className="mt-2 text-3xl font-semibold text-slate-950 sm:text-4xl">{selectedService.name}</h1>
+                </div>
+              </div>
 
-          <p className="text-gray-600 mb-6">{selectedService.description}</p>
+              <p className="mt-6 text-base leading-8 text-slate-600 sm:text-lg">{selectedService.description}</p>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            <div>
-              <h2 className="text-xl font-semibold mb-4">Key Features</h2>
-              <ul className="space-y-2">
-                {selectedService.features.map((feature, index) => (
-                  <li key={index} className="flex items-center text-gray-700">
-                    <svg className="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                    {feature}
+              <div className="mt-8 grid gap-6 sm:grid-cols-2">
+                <div>
+                  <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">Pricing</h2>
+                  <p className="mt-3 text-3xl font-semibold text-slate-950">
+                    {new Intl.NumberFormat('en-UG', { style: 'currency', currency: 'UGX' }).format(selectedService.price)}
+                  </p>
+                  {selectedService.recurring && (
+                    <p className="mt-2 text-sm text-slate-600">
+                      + {new Intl.NumberFormat('en-UG', { style: 'currency', currency: 'UGX' }).format(selectedService.recurring)} monthly
+                    </p>
+                  )}
+                </div>
+                <div>
+                  <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">Key features</h2>
+                  <ul className="mt-3 space-y-2 text-sm leading-7 text-slate-600 sm:text-base">
+                    {selectedService.features.slice(0, 3).map((feature) => (
+                      <li key={feature} className="flex items-start gap-3">
+                        <span className="mt-2 block h-1.5 w-1.5 rounded-full bg-slate-950" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section className="card-surface rounded-[2rem] p-6 sm:p-8">
+              <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">Process overview</h2>
+              <ol className="mt-5 space-y-4">
+                {selectedService.processSummary.map((step, index) => (
+                  <li key={step} className="rounded-3xl border border-stone-900/10 bg-white p-4 text-sm leading-7 text-slate-600 sm:text-base">
+                    <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Step {index + 1}</span>
+                    {step}
                   </li>
                 ))}
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="text-xl font-semibold mb-4">Pricing</h2>
-              <p className="text-3xl font-extrabold text-gray-900 mb-2">
-                {new Intl.NumberFormat('en-UG', { style: 'currency', currency: 'UGX' }).format(selectedService.price)}
-              </p>
-              {selectedService.recurring && (
-                <p className="text-gray-600">
-                  + {new Intl.NumberFormat('en-UG', { style: 'currency', currency: 'UGX' }).format(selectedService.recurring)} monthly
-                </p>
-              )}
-            </div>
+              </ol>
+            </section>
           </div>
 
-          <div className="mt-8">
-            <h2 className="text-xl font-semibold mb-4">Process Overview</h2>
-            <ol className="border-l-2 border-blue-500">
-              {selectedService.processSummary.map((step, index) => (
-                <li key={index} className="mb-4 ml-4">
-                  <div className="bg-blue-50 p-4 rounded-lg">
-                    <p className="text-gray-700">{step}</p>
-                  </div>
+          <section className="card-surface mt-8 rounded-[2rem] p-6 sm:p-8">
+            <h2 className="text-xl font-semibold text-slate-950">Technical details</h2>
+            <ul className="mt-5 space-y-3 text-sm leading-7 text-slate-600 sm:text-base">
+              {selectedService.technicalDetails.map((detail) => (
+                <li key={detail} className="flex items-start gap-3">
+                  <span className="mt-2 block h-1.5 w-1.5 rounded-full bg-slate-950" />
+                  <span>{detail}</span>
                 </li>
               ))}
-            </ol>
-          </div>
+            </ul>
+          </section>
         </div>
-      </div>
+      </main>
       <ContactForm />
       <Footer />
     </div>

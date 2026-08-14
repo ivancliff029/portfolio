@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -7,63 +9,94 @@ const NewsletterSignup = () => {
   const [isError, setIsError] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    if (!email.trim()) {
+      setIsError(true);
+      setMessage('Enter an email address to subscribe.');
+      return;
+    }
+
+    setIsLoading(true);
+    setMessage('');
+
+    await new Promise((resolve) => setTimeout(resolve, 700));
+
+    setIsError(false);
+    setMessage('Thanks. You are on the list for updates and launch notes.');
+    setEmail('');
+    setIsLoading(false);
+  };
+
   
   return (
-    <section className="bg-gradient-to-b from-white to-gray-50 dark:from-gray-900 dark:to-gray-800 py-16">
+    <section className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <motion.div 
-        className="px-6 mx-auto max-w-screen-xl"
+        className="section-wrap"
         initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.5 }}
       >
-        <div className="mx-auto max-w-screen-md text-center">
+        <motion.div
+          className="card-surface relative overflow-hidden rounded-[2rem] px-5 py-10 sm:px-8 lg:px-12"
+          whileHover={{ y: -4 }}
+          transition={{ type: 'spring', stiffness: 160, damping: 20 }}
+        >
+          <div className="relative grid items-end gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="max-w-md">
+              <p className="section-label">Newsletter</p>
           <motion.h2 
-            className="mb-4 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl dark:text-white"
+            className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            whileInView={{ opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.7 }}
           >
-            Stay Updated with My Newsletter
+            Occasional notes on software, systems, and applied research.
           </motion.h2>
           <motion.p 
-            className="mx-auto mb-8 max-w-2xl text-gray-600 md:mb-12 sm:text-lg dark:text-gray-300"
+            className="mt-4 max-w-2xl text-slate-600 sm:text-lg"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            whileInView={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.7 }}
           >
-            Get the latest technology news, CTF challenges, write-ups, and academic papers delivered directly to your inbox.
+            I send practical updates when there is something worth reading: selected project lessons, implementation notes, and occasional write-ups.
           </motion.p>
-          
+            </div>
           <motion.form 
-          
-            className="shadow-md rounded-lg bg-white dark:bg-gray-800 p-6 border border-gray-100 dark:border-gray-700"
+            onSubmit={handleSubmit}
+            className="rounded-[1.75rem] border border-stone-900/10 bg-white/72 p-5 shadow-sm sm:p-6"
             initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.6, duration: 0.5 }}
           >
-            <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <div className="relative flex-grow">
-                <div className="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
-                  <svg className="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+                  <svg className="h-5 w-5 text-slate-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                     <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
                     <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
                   </svg>
                 </div>
-                <input
-                  className="block p-3 pl-10 w-full text-gray-900 bg-gray-50 rounded-lg border border-gray-200 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white"
+                <motion.input
+                  whileFocus={{ scale: 1.01 }}
+                  className="block w-full rounded-2xl border border-stone-900/10 bg-white p-4 pl-11 text-slate-900 shadow-sm outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-200"
                   placeholder="Enter your email"
                   type="email"
                   id="email"
                   value={email}
-                 
+                  onChange={(event) => setEmail(event.target.value)}
                   required
                 />
               </div>
               <div>
-                <button
+                <motion.button
                   type="submit"
                   disabled={isLoading}
-                  className="py-3 px-5 w-full text-sm font-medium text-white rounded-lg cursor-pointer bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 transition-colors duration-300 disabled:opacity-70 disabled:hover:bg-blue-600"
+                  whileHover={{ y: -3, scale: 1.01 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full rounded-2xl bg-slate-950 px-6 py-4 text-sm font-medium text-white transition-colors duration-300 hover:bg-slate-800 disabled:opacity-70 disabled:hover:bg-slate-950"
                 >
                   {isLoading ? (
                     <span className="flex items-center justify-center">
@@ -74,14 +107,14 @@ const NewsletterSignup = () => {
                       Processing
                     </span>
                   ) : "Subscribe"}
-                </button>
+                </motion.button>
               </div>
             </div>
             
             <AnimatePresence>
               {message && (
                 <motion.div 
-                  className={`mt-4 text-sm ${isError ? 'text-red-500' : 'text-green-500'}`}
+                  className={`mt-4 text-sm ${isError ? 'text-red-500' : 'text-green-600'}`}
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
@@ -91,14 +124,15 @@ const NewsletterSignup = () => {
               )}
             </AnimatePresence>
             
-            <div className="mt-4 text-sm text-center text-gray-500 dark:text-gray-400">
-              Your privacy matters to me.{' '}
-              <a href="#" className="font-medium text-blue-600 dark:text-blue-400 hover:underline">
-                Read my Privacy Policy
+            <div className="mt-4 text-center text-sm text-slate-500">
+              No spam, no feed-filler.{' '}
+              <a href="#" className="font-medium text-blue-600 hover:underline">
+                Privacy details
               </a>
             </div>
           </motion.form>
-        </div>
+          </div>
+        </motion.div>
       </motion.div>
     </section>
   );
