@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/session";
 import { signOut } from "./actions";
 
@@ -13,11 +14,16 @@ export default async function ProtectedAdminLayout({ children }: { children: Rea
             <p className="text-sm font-semibold text-slate-950">Portfolio admin</p>
             <p className="text-sm text-slate-600">{admin.email}</p>
           </div>
-          <form action={signOut}>
-            <button type="submit" className="button-secondary">
-              Sign out
-            </button>
-          </form>
+          <div className="flex items-center gap-4">
+            <Link href="/admin" className="text-sm font-semibold text-slate-700 underline underline-offset-4">
+              Dashboard
+            </Link>
+            <form action={signOut}>
+              <button type="submit" className="button-secondary">
+                Sign out
+              </button>
+            </form>
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">{children}</main>

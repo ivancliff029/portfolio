@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import BlogContent from "@/components/blog/BlogContent";
 import { getPublishedBlogPostBySlug } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
@@ -36,11 +37,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <Image src={post.coverImageUrl} alt="" fill sizes="(max-width: 1024px) 100vw, 896px" className="object-cover" priority />
             </div>
           )}
-          <div className="mt-10 space-y-6 text-base leading-8 text-slate-700 sm:text-lg">
-            {post.body.split(/\n{2,}/).filter(Boolean).map((paragraph, index) => (
-              <p key={`${post.id}-${index}`} className="whitespace-pre-line">{paragraph}</p>
-            ))}
-          </div>
+          <BlogContent body={post.body} />
         </article>
       </main>
       <Footer />

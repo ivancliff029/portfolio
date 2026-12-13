@@ -32,3 +32,8 @@ No runtime behavior bug fixes were included in this structural maintenance chang
 - Added protected project/blog CRUD, draft and publish controls, review moderation, and public blog/review views.
 - Fixed production prerendering of database-backed routes by rendering them on demand, and corrected the shared mobile navigation's server/client hydration mismatch.
 - Added isolated database tests for migrations, project import idempotence, publication visibility, and review approval visibility.
+- Aligned blog form browser constraints with server-side field requirements and clarified that cover images must use a local `/img/...` path.
+- Added a confirmation prompt before blog posts are permanently deleted from the admin list.
+- Added fixed-font rich-text blog editing and safe structured-content rendering while preserving support for existing plain-text posts.
+- Added matching client/server rich-content validation so short or invalid article content produces a field-specific form message.
+- Added syntax-highlighted code blocks with language selection and inline image insertion from the existing `public/img/` library; server validation rejects image paths outside that library.

@@ -5,41 +5,24 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getDatabase } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth/session";
+import blogContent from "@/lib/blog-content.cjs";
+import { getBlogImageAssets } from "@/lib/blog-images";
 
-function readField(formData: FormData, key: string): string {
-  const value = formData.get(key);
-  return typeof value === "string" ? value.trim() : "";
-}
+const { prepareBlogPost } = blogContent;
 
-function makeSlug(value: string): string {
-  return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-}
-
-function parsePost(formData: FormData) {
-  const title = readField(formData, "title");
-  const slug = makeSlug(readField(formData, "slug") || title);
-  const excerpt = readField(formData, "excerpt");
-  const body = readField(formData, "body");
-  const coverImageUrl = readField(formData, "coverImageUrl") || null;
-  const statusValue = readField(formData, "status");
-
-  if (
-    title.length < 2 ||
-    title.length > 120 ||
-    !slug ||
-    slug.length > 140 ||
-    excerpt.length < 5 ||
-    excerpt.length > 320 ||
-    body.length < 20 ||
-    body.length > 50000 ||
-    (coverImageUrl !== null &&
-      (!/^\/img\/[A-Za-z0-9._/-]+$/.test(coverImageUrl) || coverImageUrl.includes(".."))) ||
-    (statusValue !== "draft" && statusValue !== "published")
-  ) {
-    throw new Error("Blog post fields are invalid.");
+async function parsePost(formData: FormData) {
+  const result = prepareBlogPost({
+    title: formData.get("title"),
+    slug: formData.get("slug"),
+    excerpt: formData.get("excerpt"),
+    body: formData.get("body"),
+    coverImageUrl: formData.get("coverImageUrl"),
+    status: formData.get("status"),
+  }, await getBlogImageAssets());
+  if (!result.ok) {
+    throw new Error(`Blog post ${result.error} field is invalid.`);
   }
-
-  return { title, slug, excerpt, body, coverImageUrl, status: statusValue };
+  return result.post;
 }
 
 async function slugIsTaken(slug: string, exceptId?: string): Promise<boolean> {
@@ -52,7 +35,7 @@ async function slugIsTaken(slug: string, exceptId?: string): Promise<boolean> {
 
 export async function createBlogPost(formData: FormData): Promise<void> {
   await requireAdmin();
-  const post = parsePost(formData);
+  const post = await parsePost(formData);
   if (await slugIsTaken(post.slug)) {
     redirect("/admin/blog/create?error=slug");
   }
@@ -87,7 +70,7 @@ export async function createBlogPost(formData: FormData): Promise<void> {
 
 export async function updateBlogPost(id: string, formData: FormData): Promise<void> {
   await requireAdmin();
-  const post = parsePost(formData);
+  const post = await parsePost(formData);
   if (await slugIsTaken(post.slug, id)) {
     redirect(`/admin/blog/update/${id}?error=slug`);
   }

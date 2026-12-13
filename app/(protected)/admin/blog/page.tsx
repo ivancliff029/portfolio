@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getBlogPosts } from "@/lib/content";
 import { deleteBlogPost } from "./actions";
+import DeleteBlogPostForm from "@/components/admin/DeleteBlogPostForm";
 
 export default async function AdminBlogPage() {
   const posts = await getBlogPosts(true);
@@ -28,9 +29,7 @@ export default async function AdminBlogPage() {
               {post.status === "published" && (
                 <Link href={`/blogs/${post.slug}`} target="_blank" className="text-sm font-medium underline underline-offset-4">View</Link>
               )}
-              <form action={deleteBlogPost.bind(null, post.id)}>
-                <button type="submit" className="rounded-full border border-rose-200 px-4 py-3 text-sm font-semibold text-rose-700 hover:bg-rose-50">Delete</button>
-              </form>
+              <DeleteBlogPostForm action={deleteBlogPost.bind(null, post.id)} title={post.title} />
             </div>
           </article>
         ))}

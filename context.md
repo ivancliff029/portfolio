@@ -39,6 +39,7 @@ Do not commit environment secrets. Donation records are not persisted or verifie
 
 - After signing in at `/admin/login`, the protected `/admin` dashboard links to portfolio project management, blog publishing, and review moderation.
 - Public portfolio items, published blog posts, and approved reviews are read from Turso. Draft posts and pending/rejected reviews are admin-only.
+- Blog posts can be written with the admin WYSIWYG editor, including syntax-highlighted code blocks and inline images selected from `public/img/`. Rich text is stored in the existing blog body column; legacy plain-text posts remain supported, and articles inherit the site's Manrope font.
 - Apply all numbered migrations with `npm run db:migrate`. Existing portfolio items can be imported idempotently with `npm run db:seed-projects`.
 - Project and blog cover images remain files in `public/img/`; content records store their `/img/...` paths.
 - Review submissions are stored as pending until an admin approves them. Configure the database environment variables before using public content routes or admin tools.
