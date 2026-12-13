@@ -7,8 +7,6 @@ import {
   SiMysql,
   SiLinux,
   SiNodedotjs,
-  SiTensorflow,
-  SiArduino,
   SiJavascript,
   SiTypescript,
   SiNextdotjs,
@@ -24,7 +22,6 @@ import {
 
 const SkillMatrix = () => {
   const [activeCategory, setActiveCategory] = useState('all');
-  const [isHovering, setIsHovering] = useState(null);
 
   // Enhanced and categorized skills data
   const skillCategories = [
@@ -33,11 +30,11 @@ const SkillMatrix = () => {
       name: 'Frontend',
       color: 'bg-gradient-to-r from-blue-500 to-indigo-600',
       skills: [
-        { name: 'React', level: 80, icon: SiReact, yearStarted: 2019 },
-        { name: 'JavaScript', level: 85, icon: SiJavascript, yearStarted: 2018 },
-        { name: 'TypeScript', level: 70, icon: SiTypescript, yearStarted: 2020 },
-        { name: 'Next.js', level: 75, icon: SiNextdotjs, yearStarted: 2020 },
-        { name: 'Tailwind CSS', level: 80, icon: SiTailwindcss, yearStarted: 2021 },
+        { name: 'React', level: 80, icon: SiReact },
+        { name: 'JavaScript', level: 85, icon: SiJavascript },
+        { name: 'TypeScript', level: 70, icon: SiTypescript },
+        { name: 'Next.js', level: 75, icon: SiNextdotjs },
+        { name: 'Tailwind CSS', level: 80, icon: SiTailwindcss },
       ]
     },
     {
@@ -45,11 +42,11 @@ const SkillMatrix = () => {
       name: 'Backend',
       color: 'bg-gradient-to-r from-emerald-500 to-green-600',
       skills: [
-        { name: 'Node.js', level: 60, icon: SiNodedotjs, yearStarted: 2022 },
-        { name: 'Django-Python', level: 70, icon: SiPython, yearStarted: 2018 },
-        { name: 'PostgreSQL', level: 40, icon: SiPostgresql, yearStarted: 2020 },
-        { name: 'MySQL', level: 60, icon: SiMysql, yearStarted: 2018 },
-        { name: 'MongoDB', level: 55, icon: SiMongodb, yearStarted: 2019 },
+        { name: 'Node.js', level: 60, icon: SiNodedotjs },
+        { name: 'Django-Python', level: 70, icon: SiPython },
+        { name: 'PostgreSQL', level: 40, icon: SiPostgresql },
+        { name: 'MySQL', level: 60, icon: SiMysql },
+        { name: 'MongoDB', level: 55, icon: SiMongodb },
       ]
     },
     {
@@ -57,10 +54,10 @@ const SkillMatrix = () => {
       name: 'DevOps & Infrastructure',
       color: 'bg-gradient-to-r from-orange-500 to-amber-600',
       skills: [
-        { name: 'Linux', level: 70, icon: SiLinux, yearStarted: 2016 },
-        { name: 'Git', level: 75, icon: SiGit, yearStarted: 2018 },
-        { name: 'Docker', level: 45, icon: SiDocker, yearStarted: 2021 },
-        { name: 'AWS', level: 40, icon: SiAmazonaws, yearStarted: 2021 },
+        { name: 'Linux', level: 70, icon: SiLinux },
+        { name: 'Git', level: 75, icon: SiGit },
+        { name: 'Docker', level: 45, icon: SiDocker },
+        { name: 'AWS', level: 40, icon: SiAmazonaws },
         
       ]
     },
@@ -69,11 +66,9 @@ const SkillMatrix = () => {
       name: 'Specialized',
       color: 'bg-gradient-to-r from-purple-500 to-violet-600',
       skills: [
-        { name: 'Machine Learning', level: 50, icon: SiTensorflow, yearStarted: 2020 },
-        { name: 'IoT', level: 55, icon: SiArduino, yearStarted: 2019 },
-        { name: 'Redis', level: 40, icon: SiRedis, yearStarted: 2022 },
-        { name: 'GCP', level: 35, icon: SiGooglecloud, yearStarted: 2022 },
-        { name: 'Flutter', level: 45, icon: SiFlutter, yearStarted: 2021 },
+        { name: 'Redis', level: 40, icon: SiRedis },
+        { name: 'GCP', level: 35, icon: SiGooglecloud },
+        { name: 'Flutter', level: 45, icon: SiFlutter },
       ]
     },
   ];
@@ -95,13 +90,6 @@ const SkillMatrix = () => {
         category: activeCategory,
         categoryColor: skillCategories.find(cat => cat.id === activeCategory).color
       })) || [];
-
-  // Determine years of experience
-  const getCurrentYear = () => new Date().getFullYear();
-  const getYearsExperience = yearStarted => {
-    const years = getCurrentYear() - yearStarted;
-    return years <= 1 ? '< 1 year' : `${years} years`;
-  };
 
   return (
     <div className="bg-white dark:bg-gray-900 py-16 sm:py-24">
@@ -176,8 +164,6 @@ const SkillMatrix = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                   whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1)" }}
-                  onHoverStart={() => setIsHovering(skill.name)}
-                  onHoverEnd={() => setIsHovering(null)}
                   className="relative overflow-hidden rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 shadow-md"
                 >
                   {/* Category indicator band */}
@@ -194,9 +180,6 @@ const SkillMatrix = () => {
                     </div>
                     <div className="ml-4">
                       <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{skill.name}</h3>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
-                        {getYearsExperience(skill.yearStarted)}
-                      </p>
                     </div>
                   </div>
                   
@@ -216,21 +199,6 @@ const SkillMatrix = () => {
                     </div>
                   </div>
 
-                  {/* Skill details on hover */}
-                  <AnimatePresence>
-                    {isHovering === skill.name && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 10 }}
-                        className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700"
-                      >
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
-                          Working with {skill.name} since {skill.yearStarted}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
                 </motion.div>
               ))}
             </motion.div>

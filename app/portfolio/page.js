@@ -3,9 +3,9 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Github, ExternalLink } from 'lucide-react';
-import Navbar from '../Components/Navbar';
-import Footer from '../Components/Footer';
-import HalfScreen from '../Components/HalfScreen';
+import Navbar from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
+import HalfScreen from '@/components/portfolio/HalfScreen';
 
 const ProjectCard = ({ project, index }) => {
   return (
@@ -122,20 +122,20 @@ const Portfolio = () => {
       id: "journalx",
       imageUrl: "/img/journalx.png",
       title: "JournalX",
-      description: "AI-powered journaling application with mood tracking and personalized insights.",
+      description: "Digital journaling application with mood tracking and personalized insights.",
       githubLink: "https://github.com/ivancliff029/journalx",
       deploymentLink: "https://journalx.vercel.app",
       category: "NextJS",
-      tags: ["NextJS", "AI Integration", "React", "TailwindCSS"]
+      tags: ["NextJS", "Personal Insights", "React", "TailwindCSS"]
     },
     {
       id: "climate-intelligence",
       imageUrl: "/img/cip.png",
-      title: "Climate Intelligence",
-      description: "Get personalised crops to grow based on your location,data insights usinig Artificial intelligence",
+      title: "Climate Crop Planning",
+      description: "Crop recommendations informed by location and regional data.",
       deploymentLink: "https://allspacetechnologies.vercel.app/climate-control",
       category: "NextJS",
-      tags: ["NextJS", "AI Integration", "Climate Intelligence", "Data Insights"]
+      tags: ["NextJS", "Crop Recommendations", "Data Insights"]
     },
     {
       id: "engaato",
@@ -189,7 +189,7 @@ const Portfolio = () => {
       <HalfScreen 
         backgroundImage="/img/sysadmin.jpg" 
         heading="Selected work"
-        subheading="A practical selection of web, AI, and systems work across business, research, and product contexts."
+        subheading="A practical selection of websites, business systems, and digital products."
       />
 
       <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
@@ -200,7 +200,7 @@ const Portfolio = () => {
               <h2 className="mt-4 section-title">Recent projects with a bias toward useful outcomes.</h2>
             </div>
             <p className="section-copy max-w-2xl">
-              The work ranges from business websites and ecommerce builds to applied AI and data-driven tools. Each project is selected for clarity of execution rather than volume.
+              The work ranges from business websites and ecommerce builds to data-driven tools. Each project is selected for clarity of execution rather than volume.
             </p>
           </div>
 

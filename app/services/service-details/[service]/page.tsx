@@ -6,9 +6,9 @@ import {
   FaGear, 
   FaChartLine 
 } from "react-icons/fa6";
-import Navbar from "../../../Components/Navbar";
-import Footer from "../../../Components/Footer";
-import ContactForm from "../../../Components/ContactForm";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import ContactForm from "@/components/contact/ContactForm";
 
 interface ServiceTier {
   id: string;

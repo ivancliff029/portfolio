@@ -1,9 +1,9 @@
 "use client"
 
 import { useEffect, useState } from 'react';
-import Navbar from '../Components/Navbar';
-import Footer from '../Components/Footer';
-import Spinner from '../Components/Spinner';
+import Navbar from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
+import Spinner from '@/components/ui/Spinner';
 
 const StarRating = ({ rating, onRatingChange = null, interactive = false }) => {
   return (
