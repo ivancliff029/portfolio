@@ -7,11 +7,20 @@ import ImageExtension from "@tiptap/extension-image";
 import LinkExtension from "@tiptap/extension-link";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
+import { uploadPresigned } from "@vercel/blob/client";
 import { lowlight } from "lowlight";
 import blogContent from "@/lib/blog-content.cjs";
 
 const { parseBlogDocument } = blogContent;
+const uploadExtensions: Record<string, string> = {
+  "image/avif": "avif",
+  "image/gif": "gif",
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+};
+const maximumImageSize = 10 * 1024 * 1024;
 
 const codeLanguages = [
   { value: "plaintext", label: "Plain text" },
@@ -58,6 +67,18 @@ function isAllowedLink(value: string): boolean {
   }
 }
 
+function getImageLabel(src: string): string {
+  if (src.startsWith("/img/")) {
+    return src.slice("/img/".length);
+  }
+
+  try {
+    return decodeURIComponent(new URL(src).pathname.split("/").pop() || "Uploaded image");
+  } catch {
+    return "Uploaded image";
+  }
+}
+
 interface ToolbarButtonProps {
   label: string;
   active?: boolean;
@@ -93,6 +114,9 @@ export default function BlogRichTextEditor({
   const [linkError, setLinkError] = useState("");
   const [showImagePicker, setShowImagePicker] = useState(false);
   const [imageAlt, setImageAlt] = useState("");
+  const [uploadedImageAssets, setUploadedImageAssets] = useState<string[]>([]);
+  const [imageUploadError, setImageUploadError] = useState("");
+  const [imageUploadProgress, setImageUploadProgress] = useState<number | null>(null);
   const [codeLanguage, setCodeLanguage] = useState("plaintext");
   const editor = useEditor({
     immediatelyRender: false,
@@ -160,7 +184,52 @@ export default function BlogRichTextEditor({
     setShowImagePicker(false);
   }
 
+  async function uploadImage(file: File) {
+    const extension = uploadExtensions[file.type];
+    if (!extension) {
+      setImageUploadError("Choose an AVIF, GIF, JPEG, PNG, or WebP image.");
+      return;
+    }
+    if (file.size === 0 || file.size > maximumImageSize) {
+      setImageUploadError("Images must be 10 MB or smaller.");
+      return;
+    }
+    if (!editor) {
+      return;
+    }
+
+    setImageUploadError("");
+    setImageUploadProgress(0);
+    try {
+      const pathname = `blog-images/${crypto.randomUUID()}.${extension}`;
+      const blob = await uploadPresigned(pathname, file, {
+        access: "public",
+        handleUploadUrl: "/admin/blog/image-upload",
+        contentType: file.type,
+        onUploadProgress: ({ percentage }) => setImageUploadProgress(percentage),
+      });
+      setUploadedImageAssets((assets) => [blob.url, ...assets]);
+      const alt = imageAlt.trim() || file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ") || "Article image";
+      editor.chain().focus().setImage({ src: blob.url, alt }).run();
+      setImageAlt("");
+      setShowImagePicker(false);
+    } catch {
+      setImageUploadError("Image upload failed. Check the Vercel Blob connection and try again.");
+    } finally {
+      setImageUploadProgress(null);
+    }
+  }
+
+  function handleImageUpload(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = "";
+    if (file) {
+      void uploadImage(file);
+    }
+  }
+
   const disabled = !editor;
+  const availableImageAssets = [...uploadedImageAssets, ...imageAssets];
 
   return (
     <div>
@@ -192,14 +261,14 @@ export default function BlogRichTextEditor({
         <ToolbarButton
           label="Insert image"
           active={showImagePicker}
-          disabled={disabled || imageAssets.length === 0}
+          disabled={disabled}
           onClick={() => setShowImagePicker((current) => !current)}
         />
         <ToolbarButton label="Undo" disabled={!editor || !editor.can().undo()} onClick={() => editor?.chain().focus().undo().run()} />
         <ToolbarButton label="Redo" disabled={!editor || !editor.can().redo()} onClick={() => editor?.chain().focus().redo().run()} />
       </div>
       {showImagePicker && (
-        <div role="dialog" aria-label="Choose an image from the site library" className="mb-3 rounded-xl border border-stone-900/10 bg-white p-4">
+        <div role="dialog" aria-label="Choose or upload an image" className="mb-3 rounded-xl border border-stone-900/10 bg-white p-4">
           <label htmlFor="blog-image-alt" className="mb-2 block text-sm font-medium text-slate-700">Image description</label>
           <input
             id="blog-image-alt"
@@ -209,22 +278,52 @@ export default function BlogRichTextEditor({
             placeholder="Describe the image for readers"
             className="mb-4 w-full rounded-lg border border-stone-900/10 px-3 py-2 text-sm sm:max-w-md"
           />
+          <div className="mb-4">
+            <p className="mb-2 text-xs text-slate-500">
+              Uploaded images are public, even while the article is a draft.
+            </p>
+            <label
+              htmlFor="blog-image-upload"
+              className={`inline-flex cursor-pointer items-center rounded-lg border border-stone-900/15 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-stone-50 ${
+                imageUploadProgress !== null ? "pointer-events-none opacity-50" : ""
+              }`}
+            >
+              {imageUploadProgress === null ? "Upload an image" : `Uploading ${imageUploadProgress}%`}
+            </label>
+            <input
+              id="blog-image-upload"
+              type="file"
+              accept="image/avif,image/gif,image/jpeg,image/png,image/webp"
+              disabled={imageUploadProgress !== null}
+              onChange={handleImageUpload}
+              className="sr-only"
+            />
+            {imageUploadProgress !== null && (
+              <p className="mt-2 text-sm text-slate-600" role="status">Uploading image… {imageUploadProgress}%</p>
+            )}
+            {imageUploadError && (
+              <p className="mt-2 text-sm text-rose-700" role="alert">{imageUploadError}</p>
+            )}
+          </div>
           <div className="grid max-h-80 grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3">
-            {imageAssets.map((src) => (
+            {availableImageAssets.map((src) => (
               <button
                 key={src}
                 type="button"
                 onClick={() => insertImage(src)}
                 className="overflow-hidden rounded-lg border border-stone-900/10 text-left transition hover:border-slate-500"
-                aria-label={`Insert image ${src.slice("/img/".length)}`}
+                aria-label={`Insert image ${getImageLabel(src)}`}
               >
                 <span className="relative block aspect-video bg-stone-100">
                   <Image src={src} alt="" fill sizes="160px" className="object-cover" />
                 </span>
-                <span className="block truncate px-2 py-1.5 text-xs text-slate-600">{src.slice("/img/".length)}</span>
+                <span className="block truncate px-2 py-1.5 text-xs text-slate-600">{getImageLabel(src)}</span>
               </button>
             ))}
           </div>
+          {availableImageAssets.length === 0 && (
+            <p className="text-sm text-slate-500">No images yet. Upload one to add it to this article.</p>
+          )}
         </div>
       )}
       <div className="blog-editor-surface rounded-xl border border-stone-900/15 bg-white px-4 py-3">

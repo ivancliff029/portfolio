@@ -38,4 +38,7 @@ export type PreparedBlogPost =
 
 export function parseBlogDocument(body: string): BlogContentNode | null;
 export function getBlogPlainText(body: string): string;
+export function isAllowedBlogBlobPath(value: unknown): value is string;
+export function isAllowedBlogBlobUrl(value: unknown): value is string;
+export function isSafeBlogImageUrl(value: unknown): value is string;
 export function prepareBlogPost(fields: BlogPostFields, availableImages?: string[]): PreparedBlogPost;

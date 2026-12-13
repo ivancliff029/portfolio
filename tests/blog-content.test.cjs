@@ -1,6 +1,13 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { getBlogPlainText, parseBlogDocument, prepareBlogPost } = require("../lib/blog-content.cjs");
+const {
+  getBlogPlainText,
+  isAllowedBlogBlobPath,
+  isAllowedBlogBlobUrl,
+  isSafeBlogImageUrl,
+  parseBlogDocument,
+  prepareBlogPost,
+} = require("../lib/blog-content.cjs");
 
 function validPostFields(overrides = {}) {
   return {
@@ -92,4 +99,35 @@ test("allows only image assets present in the site library", () => {
 
   assert.equal(prepareBlogPost(fields, ["/img/portfolio.jpg"]).ok, true);
   assert.deepEqual(prepareBlogPost(fields, []), { ok: false, error: "image" });
+});
+
+test("accepts only scoped public Vercel Blob images in rich content and cover fields", () => {
+  const imageUrl = "https://store-id.public.blob.vercel-storage.com/blog-images/550e8400-e29b-41d4-a716-446655440000.webp";
+  const body = JSON.stringify({
+    type: "doc",
+    content: [
+      {
+        type: "paragraph",
+        content: [{ type: "text", text: "Article text with enough words to validate." }],
+      },
+      { type: "image", attrs: { src: imageUrl, alt: "Uploaded image" } },
+    ],
+  });
+
+  assert.equal(isAllowedBlogBlobPath("blog-images/550e8400-e29b-41d4-a716-446655440000.webp"), true);
+  assert.equal(isAllowedBlogBlobPath("blog-images/../../image.webp"), false);
+  assert.equal(isAllowedBlogBlobUrl(imageUrl), true);
+  assert.equal(isSafeBlogImageUrl("/img/portfolio.jpg"), true);
+  assert.equal(isSafeBlogImageUrl(imageUrl), true);
+  assert.equal(isSafeBlogImageUrl("https://example.test/image.webp"), false);
+  assert.equal(prepareBlogPost(validPostFields({ body })).ok, true);
+  assert.equal(prepareBlogPost(validPostFields({ coverImageUrl: imageUrl })).ok, true);
+  assert.deepEqual(
+    prepareBlogPost(validPostFields({ body: body.replace(imageUrl, "https://example.test/image.webp") })),
+    { ok: false, error: "image" },
+  );
+  assert.deepEqual(
+    prepareBlogPost(validPostFields({ coverImageUrl: "https://store-id.public.blob.vercel-storage.com/other/image.webp" })),
+    { ok: false, error: "coverImageUrl" },
+  );
 });

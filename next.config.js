@@ -8,6 +8,13 @@ const nextConfig = {
       'upload.wikimedia.org',
       'tryhackme-badges.s3.amazonaws.com',
     ],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '*.public.blob.vercel-storage.com',
+        pathname: '/blog-images/**',
+      },
+    ],
   },
 };
 

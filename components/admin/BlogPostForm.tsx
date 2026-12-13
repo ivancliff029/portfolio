@@ -13,8 +13,8 @@ const validationMessages: Record<BlogPostFieldError, string> = {
   slug: "Enter a title that can form a URL slug, and keep the slug under 140 characters.",
   excerpt: "The summary must be between 5 and 320 characters.",
   body: "Article text must be between 20 and 50,000 characters.",
-  coverImageUrl: "Use a local image path beginning with /img/, or leave the cover image blank.",
-  image: "Choose an image from the existing site image library.",
+  coverImageUrl: "Use a local /img path or a Vercel Blob blog image URL, or leave this blank.",
+  image: "Choose an image from the site library or upload a blog image.",
   status: "Choose either Draft or Published.",
 };
 
@@ -75,12 +75,12 @@ export default function BlogPostForm({ action, imageAssets, post, error }: BlogP
       <div>
         <label htmlFor="blog-body-editor" className="mb-2 block text-sm font-medium">Article</label>
         <BlogRichTextEditor initialValue={post?.body ?? ""} imageAssets={imageAssets} />
-        <p className="mt-1 text-xs text-slate-500">Use the toolbar for formatting, syntax-highlighted code, links, and images from the site library. Article text uses the site font.</p>
+        <p className="mt-1 text-xs text-slate-500">Use the toolbar for formatting, syntax-highlighted code, links, and images from the site library or Vercel Blob. Article text uses the site font.</p>
       </div>
       <div>
         <label htmlFor="coverImageUrl" className="mb-2 block text-sm font-medium">Cover image path (optional)</label>
-        <input id="coverImageUrl" name="coverImageUrl" pattern="/img/(?!.*\\.\\.)[A-Za-z0-9._/-]+" title="Enter a local image path beginning with /img/, or leave this blank." defaultValue={post?.coverImageUrl ?? ""} placeholder="/img/article-cover.jpg" className="w-full rounded-xl border border-stone-900/15 bg-white px-4 py-3" />
-        <p className="mt-1 text-xs text-slate-500">Use a local path under public/img, such as /img/article-cover.jpg. External URLs are not supported.</p>
+        <input id="coverImageUrl" name="coverImageUrl" title="Use a local /img path or a Vercel Blob blog image URL." defaultValue={post?.coverImageUrl ?? ""} placeholder="/img/article-cover.jpg or https://…public.blob.vercel-storage.com/blog-images/…" className="w-full rounded-xl border border-stone-900/15 bg-white px-4 py-3" />
+        <p className="mt-1 text-xs text-slate-500">Use a local path under public/img or a Vercel Blob image URL. Other external URLs are not supported.</p>
       </div>
       <div>
         <label htmlFor="status" className="mb-2 block text-sm font-medium">Status</label>

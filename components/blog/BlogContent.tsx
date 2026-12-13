@@ -4,7 +4,7 @@ import { lowlight, type Root } from "lowlight";
 import blogContent from "@/lib/blog-content.cjs";
 import type { BlogContentMark, BlogContentNode } from "@/lib/blog-content.cjs";
 
-const { parseBlogDocument } = blogContent;
+const { isSafeBlogImageUrl, parseBlogDocument } = blogContent;
 type HighlightNode = Root["children"][number];
 
 function getNodeText(node: BlogContentNode): string {
@@ -49,18 +49,7 @@ function renderCodeBlock(node: BlogContentNode, key: string): ReactNode {
 }
 
 function getSafeImageSrc(value: unknown): string | null {
-  if (typeof value !== "string" || !value.startsWith("/img/")) {
-    return null;
-  }
-
-  try {
-    const decoded = decodeURIComponent(value);
-    return decoded.includes("..") || !/^\/img\/[A-Za-z0-9._/ -]+$/.test(decoded)
-      ? null
-      : value;
-  } catch {
-    return null;
-  }
+  return isSafeBlogImageUrl(value) ? value : null;
 }
 
 function getSafeHref(value: unknown): string | null {

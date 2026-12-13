@@ -39,9 +39,10 @@ Do not commit environment secrets. Donation records are not persisted or verifie
 
 - After signing in at `/admin/login`, the protected `/admin` dashboard links to portfolio project management, blog publishing, and review moderation.
 - Public portfolio items, published blog posts, and approved reviews are read from Turso. Draft posts and pending/rejected reviews are admin-only.
-- Blog posts can be written with the admin WYSIWYG editor, including syntax-highlighted code blocks and inline images selected from `public/img/`. Rich text is stored in the existing blog body column; legacy plain-text posts remain supported, and articles inherit the site's Manrope font.
+- Blog posts can be written with the admin WYSIWYG editor, including syntax-highlighted code blocks, inline images selected from `public/img/`, and direct uploads to a connected public Vercel Blob store. Rich text is stored in the existing blog body column; legacy plain-text posts remain supported, and articles inherit the site's Manrope font.
+- To enable deployed uploads, create a public Vercel Blob store and connect it to this project. Uploaded files are publicly accessible by URL, including images attached to drafts. The upload route uses Vercel OIDC and `BLOB_STORE_ID` when available, or a server-only `BLOB_READ_WRITE_TOKEN`; never expose storage credentials to the browser. For local uploads, link the store to Development and pull its environment with `vercel env pull`.
 - Apply all numbered migrations with `npm run db:migrate`. Existing portfolio items can be imported idempotently with `npm run db:seed-projects`.
-- Project and blog cover images remain files in `public/img/`; content records store their `/img/...` paths.
+- Project and blog cover images can use `public/img/` paths or validated public Vercel Blob URLs; content records store image URLs, not binary data.
 - Review submissions are stored as pending until an admin approves them. Configure the database environment variables before using public content routes or admin tools.
 
 ## Extension guidance
