@@ -73,7 +73,7 @@ export default function Navbar() {
         </div>
 
         <AnimatePresence initial={false}>
-          {(isMenuOpen || typeof window === 'undefined') && (
+          {isMenuOpen && (
             <motion.div
               key="mobile-menu"
               initial={{ opacity: 0, height: 0 }}

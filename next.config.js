@@ -1,21 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-}
+  images: {
+    domains: [
+      'banner2.cleanpng.com',
+      'static.vecteezy.com',
+      'upload.wikimedia.org',
+      'tryhackme-badges.s3.amazonaws.com',
+    ],
+  },
+};
 
-module.exports = nextConfig
-
-module.exports = {
-    images: {
-      domains: ['banner2.cleanpng.com', 'static.vecteezy.com', 'upload.wikimedia.org','tryhackme-badges.s3.amazonaws.com'],
-    },
-    async rewrites() {
-      return [
-        {
-          source: '/blogs/:slug',
-          destination: '/blogs/[slug]',
-        },
-      ];
-    },
-  }
+module.exports = nextConfig;
   

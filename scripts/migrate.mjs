@@ -1,8 +1,10 @@
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import nextEnv from "@next/env";
 import { createClient } from "@libsql/client";
+import migrationCore from "./migration-core.cjs";
 
 const { loadEnvConfig } = nextEnv;
+const { applyMigrations } = migrationCore;
 loadEnvConfig(process.cwd());
 
 const url = process.env.TURSO_DATABASE_URL;
@@ -15,15 +17,22 @@ if (!url.startsWith("file:") && !authToken) {
   throw new Error("Set TURSO_AUTH_TOKEN for the Turso database.");
 }
 
-const migrationUrl = new URL("../db/migrations/0001_admin_auth.sql", import.meta.url);
-const migration = await readFile(migrationUrl, "utf8");
 const database = createClient({ url, authToken });
+const migrationsDirectory = new URL("../db/migrations/", import.meta.url);
+const migrations = await Promise.all((await readdir(migrationsDirectory))
+  .filter((file) => /^\d+_[a-z0-9_-]+\.sql$/i.test(file))
+  .sort()
+  .map(async (file) => ({
+    version: file.slice(0, -4),
+    sql: await readFile(new URL(file, migrationsDirectory), "utf8"),
+  })));
 
 try {
-  for (const statement of migration.split(";").map((part) => part.trim()).filter(Boolean)) {
-    await database.execute(statement);
+  const applied = await applyMigrations(database, migrations);
+  for (const version of applied) {
+    console.log(`Applied migration ${version}.`);
   }
-  console.log("Admin authentication schema is up to date.");
+  console.log("Database migrations are up to date.");
 } finally {
   database.close();
 }

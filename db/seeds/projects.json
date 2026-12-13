@@ -1,0 +1,85 @@
+[
+  {
+    "id": "lei-engineering",
+    "title": "LEI Engineering and Survey",
+    "description": "Corporate website for an engineering firm with interactive maps and portfolio showcase.",
+    "category": "Wordpress",
+    "imageUrl": "/img/lei.webp",
+    "deploymentUrl": "https://leiengineering.com",
+    "tags": ["Wordpress", "Custom Theme", "Interactive Maps"]
+  },
+  {
+    "id": "debt-tracker",
+    "title": "Debt Tracker Application",
+    "description": "Python-based financial management tool to track and visualize debt progress with custom reporting.",
+    "category": "Python",
+    "imageUrl": "/img/banner.jpg",
+    "githubUrl": "https://github.com/ivancliff029/debt-tracker",
+    "tags": ["Python", "Data Visualization", "Financial Tool"]
+  },
+  {
+    "id": "agri-ecommerce",
+    "title": "E-commerce Webapp",
+    "description": "An ecommerce webapp to sell agricultural produce",
+    "category": "Java",
+    "imageUrl": "/img/agri.jpeg",
+    "githubUrl": "https://github.com/ivancliff029/agri-ecommerce",
+    "tags": ["Java", "E-commerce", "CMS"]
+  },
+  {
+    "id": "journalx",
+    "title": "JournalX",
+    "description": "Digital journaling application with mood tracking and personalized insights.",
+    "category": "NextJS",
+    "imageUrl": "/img/journalx.png",
+    "githubUrl": "https://github.com/ivancliff029/journalx",
+    "deploymentUrl": "https://journalx.vercel.app",
+    "tags": ["NextJS", "Personal Insights", "React", "TailwindCSS"]
+  },
+  {
+    "id": "climate-intelligence",
+    "title": "Climate Crop Planning",
+    "description": "Crop recommendations informed by location and regional data.",
+    "category": "NextJS",
+    "imageUrl": "/img/cip.png",
+    "deploymentUrl": "https://allspacetechnologies.vercel.app/climate-control",
+    "tags": ["NextJS", "Crop Recommendations", "Data Insights"]
+  },
+  {
+    "id": "engaato",
+    "title": "Engaato Online Sneaker Shop",
+    "description": "E-commerce platform specialized in exclusive sneaker offerings with secure payment processing.",
+    "category": "NextJS",
+    "imageUrl": "/img/engaato.png",
+    "githubUrl": "https://github.com/ivancliff029/engaato-online",
+    "deploymentUrl": "https://engaato-online.vercel.app",
+    "tags": ["E-commerce", "NextJS", "Payment Integration"]
+  },
+  {
+    "id": "koozali",
+    "title": "Koozali SME Server",
+    "description": "Official website for the Koozali SME Server project with documentation and community resources.",
+    "category": "Wordpress",
+    "imageUrl": "/img/koozali.png",
+    "deploymentUrl": "https://koozali.zartman.net/",
+    "tags": ["Wordpress", "Documentation", "Community Portal"]
+  },
+  {
+    "id": "lajeni",
+    "title": "Lajeni Cleaning Services",
+    "description": "Official site for Lajeni Cleaning Services Kampala",
+    "category": "Wordpress",
+    "imageUrl": "/img/lajeni.png",
+    "deploymentUrl": "https://lajenicleaningservices.com/",
+    "tags": ["Wordpress", "Cleaning Services", "Apparel"]
+  },
+  {
+    "id": "biashara",
+    "title": "Biashara Solutions",
+    "description": "Business solutions platform offering digital services for small and medium enterprises.",
+    "category": "Wordpress",
+    "imageUrl": "/img/biashara.png",
+    "deploymentUrl": "https://biasharasolutions.com",
+    "tags": ["Wordpress", "Business", "Digital Services"]
+  }
+]

@@ -24,3 +24,11 @@ No runtime behavior bug fixes were included in this structural maintenance chang
 - Added a Turso schema for the single admin account, hashed server-side sessions, and time-windowed login rate limits.
 - Added a password sign-in flow, protected all admin routes behind a server-side layout, and added sign-out and an interactive admin bootstrap command.
 - Added password hashing tests and database migration/setup documentation.
+
+## 2026-12-13 — Content dashboard
+
+- Added repeatable numbered migrations for projects, blog posts, tags/categories, and moderated reviews.
+- Replaced the hardcoded portfolio list with database-backed projects and added an idempotent import for the existing portfolio items.
+- Added protected project/blog CRUD, draft and publish controls, review moderation, and public blog/review views.
+- Fixed production prerendering of database-backed routes by rendering them on demand, and corrected the shared mobile navigation's server/client hydration mismatch.
+- Added isolated database tests for migrations, project import idempotence, publication visibility, and review approval visibility.

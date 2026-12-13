@@ -8,6 +8,9 @@ This repository contains a personal portfolio website built with Next.js App Rou
 
 - `app/` — pages, nested route segments, the root layout, global styles, and API route handlers.
 - `components/` — reusable layout, home, contact, payment, portfolio, and UI components.
+- `db/` — numbered SQL migrations and the starter portfolio project seed.
+- `lib/` — server-only database, authentication, and content access helpers.
+- `scripts/` — database migration, admin setup, and project import commands.
 - `public/img/` — images served from the `/img/...` URL path.
 - `types/` — shared TypeScript declarations and types.
 
@@ -21,7 +24,7 @@ This repository contains a personal portfolio website built with Next.js App Rou
 - The donation page reads `NEXT_PUBLIC_FLUTTERWAVE_PUBLIC_KEY` for Flutterwave checkout.
 - Admin authentication uses `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, and a random `AUTH_RATE_LIMIT_SECRET` of at least 32 bytes.
 
-Do not commit environment secrets. The review UI and donation flow currently contain placeholder/in-memory behavior; they are not backed by a persistent review or donation store.
+Do not commit environment secrets. Donation records are not persisted or verified server-side.
 
 ## Admin authentication
 
@@ -31,6 +34,14 @@ Do not commit environment secrets. The review UI and donation flow currently con
 - Sessions are stored in Turso and represented by an HTTP-only browser cookie. Admin route pages are protected by a server-side route-group layout.
 - Configure Turso credentials and the rate-limit secret in the deployment environment. Do not commit `.env.local`.
 - Deploy behind a reverse proxy/platform that supplies a trustworthy client IP header for the login rate limit.
+
+## Site content dashboard
+
+- After signing in at `/admin/login`, the protected `/admin` dashboard links to portfolio project management, blog publishing, and review moderation.
+- Public portfolio items, published blog posts, and approved reviews are read from Turso. Draft posts and pending/rejected reviews are admin-only.
+- Apply all numbered migrations with `npm run db:migrate`. Existing portfolio items can be imported idempotently with `npm run db:seed-projects`.
+- Project and blog cover images remain files in `public/img/`; content records store their `/img/...` paths.
+- Review submissions are stored as pending until an admin approves them. Configure the database environment variables before using public content routes or admin tools.
 
 ## Extension guidance
 

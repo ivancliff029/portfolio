@@ -12,7 +12,9 @@
     "lint": "next lint",
     "db:migrate": "node scripts/migrate.mjs",
     "auth:create-admin": "node scripts/create-admin.mjs",
-    "test:auth": "node --test tests/auth-password.test.cjs tests/auth-database.test.cjs"
+    "db:seed-projects": "node scripts/seed-projects.mjs",
+    "test:auth": "node --test tests/auth-password.test.cjs tests/auth-database.test.cjs",
+    "test:content": "node --test tests/content-database.test.cjs"
   },
   "dependencies": {
     "@heroicons/react": "^2.1.5",
