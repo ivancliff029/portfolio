@@ -19,9 +19,32 @@ This repository contains a personal portfolio website built with Next.js App Rou
 - TypeScript path alias `@/*` maps to the repository root.
 - The email route expects `EMAIL_USER` and `EMAIL_PASS` in the server environment.
 - The donation page reads `NEXT_PUBLIC_FLUTTERWAVE_PUBLIC_KEY` for Flutterwave checkout.
+- Admin authentication uses `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, and a random `AUTH_RATE_LIMIT_SECRET` of at least 32 bytes.
 
 Do not commit environment secrets. The review UI and donation flow currently contain placeholder/in-memory behavior; they are not backed by a persistent review or donation store.
+
+## Admin authentication
+
+- The admin area is single-owner; there is no public registration.
+- Apply the SQL migration with `npm run db:migrate`, then create the first admin interactively with `npm run auth:create-admin`.
+- Copy `.env.example` to `.env.local`; for local development set `TURSO_DATABASE_URL=file:./.local-auth.db` and generate `AUTH_RATE_LIMIT_SECRET` with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. The Node setup scripts load `.env.local`.
+- Sessions are stored in Turso and represented by an HTTP-only browser cookie. Admin route pages are protected by a server-side route-group layout.
+- Configure Turso credentials and the rate-limit secret in the deployment environment. Do not commit `.env.local`.
+- Deploy behind a reverse proxy/platform that supplies a trustworthy client IP header for the login rate limit.
 
 ## Extension guidance
 
 Keep Next.js route files and route handlers inside `app/`. Add reusable components to the closest domain folder under `components/`; create another domain folder when a distinct feature area grows. Keep static files in `public/` and preserve their URL paths unless references are updated alongside a move.
+
+
+## Question
+When I say question, you are not required to make any code changes
+
+## Review
+When I say Review x or y, you are not required to make any code changes
+
+## Implement
+When I say Implement, review the request, read through features.md, patched_bugs.md and go ahead to implement, this avoids repeatiton of solved features and bugs
+
+## Plan
+When I say Plan, review the request, then give me an implementation plan

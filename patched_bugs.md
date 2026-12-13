@@ -18,3 +18,9 @@ No runtime behavior bug fixes were included in this structural maintenance chang
 
 - Removed the padded card border around the profile image.
 - Simplified the homepage hero copy and removed the pill border, decorative dot, and secondary focus panel.
+
+## 2026-12-13 — Admin authentication
+
+- Added a Turso schema for the single admin account, hashed server-side sessions, and time-windowed login rate limits.
+- Added a password sign-in flow, protected all admin routes behind a server-side layout, and added sign-out and an interactive admin bootstrap command.
+- Added password hashing tests and database migration/setup documentation.

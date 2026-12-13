@@ -30,9 +30,12 @@ yarn-error.log*
 
 # vercel
 .vercel
+.local-auth.db*
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
 
 .vercel
+.env
+.env.*

@@ -1,0 +1,1 @@
+Before responding to requests in this workspace, read `context.md` and use it as project context. If it is unavailable, say so.

@@ -11,6 +11,8 @@
 ## Server endpoints
 
 - `POST /api/send-email` sends contact-form submissions using Nodemailer and the configured Gmail account.
+- The single-owner admin area uses Turso-backed password authentication, expiring server-side sessions, and a login rate limit.
+- Admin accounts are created through a hidden-password interactive setup command; public registration is disabled.
 
 ## Implementation notes
 
@@ -18,3 +20,4 @@
 - Shared components are grouped under `components/` by responsibility; route-specific pages remain in `app/`.
 - Review submission currently provides client-side feedback only; it does not persist or retrieve reviews.
 - Donation confirmation currently logs a transaction record in the browser; it does not persist donation records or verify payment server-side.
+- Admin authentication requires the Turso environment variables documented in `context.md`; run the database migration and create an initial admin account before signing in.

@@ -43,6 +43,10 @@
     "components/payments/BuyMeCoffee.js",
     "components/payments/PaymentModal.js",
     "app/reviews/page.js",
+    "app/(protected)/admin/page.js",
+    "app/(protected)/admin/portfolio/create/page.js",
+    "app/(protected)/admin/portfolio/update/page.js",
+    "app/(protected)/admin/portfolio/delete/page.js",
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
